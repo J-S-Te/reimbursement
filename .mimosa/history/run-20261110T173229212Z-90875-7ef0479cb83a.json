@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "mimosa-finding-history/v1",
+  "runId": "20261110T173229212Z-90875-7ef0479cb83a",
+  "runStatus": "inconclusive",
+  "errors": [
+    "candidate-select:internal/application/statistics_returns.go: candidate_limit_exceeded: 4 changed reviewable file(s) were not scanned because the limit is 20",
+    "baseline-read:scripts/deploy-reimbursement-remote.sh: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:scripts/test_ci_deployment.py: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:internal/jobs/notification_finance_return_test.go: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:internal/domain/invoice_classification.go: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:internal/application/finance_recheck.go: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:internal/application/finance_recheck_evidence.go: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:internal/application/finance_recheck_test.go: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:internal/application/invoice_classification.go: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:internal/application/invoice_classification_evidence.go: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:internal/application/invoice_classification_test.go: baseline_snapshot_unreadable: file is missing from task baseline"
+  ],
+  "target": ".",
+  "revision": "5426ba149789f8220857b14035093de95d674cab",
+  "diffHash": "ec932fee4ac0d5c28efbea3174dd0ea8486b41585208da671ff5a9c532b4feb9",
+  "rulesVersion": "unavailable",
+  "recordedAt": "2026-11-10T17:32:29.212Z",
+  "timing": {
+    "startedAt": "2026-11-10T17:32:28.202Z",
+    "completedAt": "2026-11-10T17:32:29.212Z",
+    "durationMs": 1010
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "modelCalls": 0,
+    "measurement": "known-zero"
+  },
+  "findings": {
+    "total": 0,
+    "bySeverity": {},
+    "byStatus": {}
+  },
+  "coverage": {
+    "status": "partial",
+    "reasonCounts": {
+      "candidate_limit_exceeded": 1,
+      "baseline_snapshot_unreadable": 10,
+      "project_check_failed": 11
+    }
+  },
+  "evidenceBoundary": "static_only",
+  "immutableReport": ".mimosa/reports/task-review-session_a7a2021aaa9063f54635cc0450378dca-20261110T173229212Z-90875-7ef0479cb83a.json"
+}

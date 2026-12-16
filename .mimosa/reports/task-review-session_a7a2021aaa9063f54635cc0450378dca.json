@@ -1,0 +1,613 @@
+{
+  "schema_version": "mimosa-task-review/v2",
+  "run_id": "20261110T173229212Z-90875-7ef0479cb83a",
+  "run_status": "inconclusive",
+  "errors": [
+    {
+      "stage": "candidate-select",
+      "target": "internal/application/statistics_returns.go",
+      "reason": "candidate_limit_exceeded: 4 changed reviewable file(s) were not scanned because the limit is 20"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "scripts/deploy-reimbursement-remote.sh",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "scripts/test_ci_deployment.py",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "internal/jobs/notification_finance_return_test.go",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "internal/domain/invoice_classification.go",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "internal/application/finance_recheck.go",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "internal/application/finance_recheck_evidence.go",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "internal/application/finance_recheck_test.go",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "internal/application/invoice_classification.go",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "internal/application/invoice_classification_evidence.go",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "internal/application/invoice_classification_test.go",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    }
+  ],
+  "coverage": {
+    "schema_version": "mimosa-hook-coverage/v1",
+    "status": "partial",
+    "scope": "hook_observed_diff",
+    "baseline": {
+      "complete": true,
+      "captured_files": 254,
+      "candidate_limit": 5000,
+      "truncated": false,
+      "enumeration_error_count": 0,
+      "snapshot_error_count": 0,
+      "compensated_target_count": 12
+    },
+    "change_tracking": {
+      "touched_observed": 0,
+      "touched_retained": 0,
+      "truncated": false,
+      "bash_mutation": true,
+      "bash_discovered": 24,
+      "bash_discovery_limit": 80,
+      "bash_discovery_truncated": false
+    },
+    "candidates": {
+      "eligible_files": 24,
+      "selected_files": 20,
+      "limit": 20,
+      "truncated": true
+    },
+    "scanning": {
+      "required_files": 20,
+      "scanned_files": 20,
+      "skipped_files": 0,
+      "failed_files": 0,
+      "project_checks_required": 0,
+      "project_checks_completed": 0
+    },
+    "notification": {
+      "eligible_findings": 0,
+      "detailed_findings": 0,
+      "detail_limit": 3,
+      "truncated": false
+    },
+    "reason_counts": {
+      "candidate_limit_exceeded": 1,
+      "baseline_snapshot_unreadable": 10,
+      "project_check_failed": 11
+    },
+    "reasons": [
+      {
+        "code": "candidate_limit_exceeded",
+        "stage": "candidate-select",
+        "target": "internal/application/statistics_returns.go",
+        "detail": "4 changed reviewable file(s) were not scanned because the limit is 20",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "scripts/deploy-reimbursement-remote.sh",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "scripts/test_ci_deployment.py",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "internal/jobs/notification_finance_return_test.go",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "internal/domain/invoice_classification.go",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "internal/application/finance_recheck.go",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "internal/application/finance_recheck_evidence.go",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "internal/application/finance_recheck_test.go",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "internal/application/invoice_classification.go",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "internal/application/invoice_classification_evidence.go",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "internal/application/invoice_classification_test.go",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "candidate-select",
+        "target": "internal/application/statistics_returns.go",
+        "detail": "candidate_limit_exceeded: 4 changed reviewable file(s) were not scanned because the limit is 20",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "scripts/deploy-reimbursement-remote.sh",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "scripts/test_ci_deployment.py",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "internal/jobs/notification_finance_return_test.go",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "internal/domain/invoice_classification.go",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "internal/application/finance_recheck.go",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "internal/application/finance_recheck_evidence.go",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "internal/application/finance_recheck_test.go",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "internal/application/invoice_classification.go",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "internal/application/invoice_classification_evidence.go",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "internal/application/invoice_classification_test.go",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      }
+    ],
+    "reasons_truncated": false
+  },
+  "generated_at": "2026-11-10T17:32:29.212Z",
+  "session_id": "session_a7a2021aaa9063f54635cc0450378dca",
+  "target": ".",
+  "revision": "5426ba149789f8220857b14035093de95d674cab",
+  "rules_version": "unavailable",
+  "diff_hash": "ec932fee4ac0d5c28efbea3174dd0ea8486b41585208da671ff5a9c532b4feb9",
+  "diff": {
+    "algorithm": "sha256",
+    "changed_file_count": 20,
+    "changed_files": [
+      {
+        "file": "internal/application/approval.go",
+        "ranges": [
+          {
+            "start": 78,
+            "end": 90
+          },
+          {
+            "start": 158,
+            "end": 162
+          },
+          {
+            "start": 183,
+            "end": 187
+          },
+          {
+            "start": 202,
+            "end": 209
+          }
+        ],
+        "before_hash": "5b04d12e9325f8d1c00ed59e9500c5bc95a8d5d4413a876ae0e07bceff2a5c05",
+        "after_hash": "75f0901784835e74588ebe25ba035b6516c05c1684b08d2497dae4f481748920"
+      },
+      {
+        "file": "internal/application/claims.go",
+        "ranges": [
+          {
+            "start": 260,
+            "end": 262
+          },
+          {
+            "start": 309,
+            "end": 309
+          }
+        ],
+        "before_hash": "1498709d3bf4b6520f58615f8bf19ef738c6d5d8d64ce905dd6221319899f229",
+        "after_hash": "5041010a00663193b0ff3be2123010c21b1dbd4932c3c0409bccba90f6008fe5"
+      },
+      {
+        "file": "internal/application/commands.go",
+        "ranges": [
+          {
+            "start": 25,
+            "end": 25
+          }
+        ],
+        "before_hash": "d574833ae0b421448cb00de2d1b47d6a7490364506c550dae09dd7b122f54d27",
+        "after_hash": "4dd5dec6927f75c43d15812855550b67d3803e0f0601b3ddbb744cb3c92540b8"
+      },
+      {
+        "file": "internal/application/finance_recheck_evidence.go",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 52
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "ba0b3ad45d2ad6eca267c24573839430a1096e0a05f5f3a9e063b222a1eb5dfa"
+      },
+      {
+        "file": "internal/application/finance_recheck_test.go",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 437
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "dca5ede41b8d80b3bf8959153e071778cd8b5c555ea9aec48efe138305ebc41d"
+      },
+      {
+        "file": "internal/application/finance_recheck.go",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 398
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "58fe1cdcb607f082bcf8f1a366d940db0bf23432aeb3b48eb4a1cd962264ecaf"
+      },
+      {
+        "file": "internal/application/invoice_classification_evidence.go",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 110
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "9df100d77f9216a4e86e6d7a4616044d010ecaa5d4b171f9eb9883e759040c15"
+      },
+      {
+        "file": "internal/application/invoice_classification_test.go",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 357
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "96c362326e57f32a1915e5cec714413dc68bdcadda67daff49839f76129552f8"
+      },
+      {
+        "file": "internal/application/invoice_classification.go",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 197
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "b8be5b70797b28e98c770e53346fe45618ed6dd6a4c946da95156d344f54e0c2"
+      },
+      {
+        "file": "internal/application/invoice_corrections_write.go",
+        "ranges": [
+          {
+            "start": 35,
+            "end": 35
+          }
+        ],
+        "before_hash": "51ace79d587bdf31aa3f216f5d25403da2b7c9b4ba0548f813cebe34a77809ab",
+        "after_hash": "4fe21d74e83eac2ffe8dddf23baf5fbebd66f451c408f928baccaacb215bb243"
+      },
+      {
+        "file": "internal/application/invoice_policy.go",
+        "ranges": [
+          {
+            "start": 35,
+            "end": 37
+          },
+          {
+            "start": 135,
+            "end": 135
+          },
+          {
+            "start": 141,
+            "end": 144
+          },
+          {
+            "start": 150,
+            "end": 155
+          }
+        ],
+        "before_hash": "fee08e176860e992e4b5d3781bec17bc13a99d66df5c9f305634794cb783e364",
+        "after_hash": "31a0fe9c29e7e03e6597c1559ca3dc6c3543da9285379220d09116bf31935f82"
+      },
+      {
+        "file": "internal/application/invoices.go",
+        "ranges": [
+          {
+            "start": 105,
+            "end": 108
+          },
+          {
+            "start": 181,
+            "end": 183
+          },
+          {
+            "start": 232,
+            "end": 234
+          }
+        ],
+        "before_hash": "609d41501e88f1fe5cf99e0d1c6c4cdd1e28fb541c9a6ba01bb3afa60eedc71e",
+        "after_hash": "7c95b6a19f6edac589b5b9bb4b13aac756a2cb44fa5bb6e9a459cd4b89b71a4b"
+      },
+      {
+        "file": "internal/application/statistics.go",
+        "ranges": [
+          {
+            "start": 24,
+            "end": 24
+          },
+          {
+            "start": 27,
+            "end": 27
+          },
+          {
+            "start": 29,
+            "end": 29
+          },
+          {
+            "start": 57,
+            "end": 60
+          },
+          {
+            "start": 108,
+            "end": 110
+          }
+        ],
+        "before_hash": "f8de0fb9e24318d03b866c8fb9df4af533d9bc1f806efa481eb075b44981d243",
+        "after_hash": "bd3f1690d155e286329fde332c0c3fe6868379fde3f56e3f12074a503ca96e59"
+      },
+      {
+        "file": "internal/domain/invoice_classification.go",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 52
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "26234897aaec0d426287f1dcbaae0dcb12431a12a0a2e7d07f2c2f8681530b6d"
+      },
+      {
+        "file": "internal/domain/invoice_policy.go",
+        "ranges": [
+          {
+            "start": 6,
+            "end": 11
+          },
+          {
+            "start": 28,
+            "end": 41
+          }
+        ],
+        "before_hash": "381ea325338d8d05d69d3327d13857ba880f715896c31d13e464204db708b5cb",
+        "after_hash": "f627cf1a7d7f24ca9f9054159ff960f73d27b791dc9c325a577839ce4dcdcc71"
+      },
+      {
+        "file": "internal/domain/types.go",
+        "ranges": [
+          {
+            "start": 90,
+            "end": 125
+          },
+          {
+            "start": 157,
+            "end": 157
+          }
+        ],
+        "before_hash": "13a210452680745f5bdeaa8389fbcba064d535b87f0ec5d86d296efc5de84a5b",
+        "after_hash": "c531039052c11953c2bf3652839e4dabf5bf0359f42306c982572909ded20a8d"
+      },
+      {
+        "file": "internal/jobs/notification_finance_return_test.go",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 29
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "c5c22a8d5851c2d6b9fb267aa77f418499c3ed595377fa1e406a7b0adf4fbba0"
+      },
+      {
+        "file": "internal/jobs/notification_payload.go",
+        "ranges": [
+          {
+            "start": 35,
+            "end": 40
+          },
+          {
+            "start": 67,
+            "end": 68
+          }
+        ],
+        "before_hash": "f071eed826703a810439917713dfac8f961d184ee79dd0ed67aa0ef3f2f24259",
+        "after_hash": "95b06cd8d02563173f887bafd7abe0d97907128fb20f3c174ac7fe1e00b05187"
+      },
+      {
+        "file": "scripts/deploy-reimbursement-remote.sh",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 40
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "edee033e4bf39cc2d272cdff08f13c2655a279e51fe4106722b3cf357e22df52"
+      },
+      {
+        "file": "scripts/test_ci_deployment.py",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 160
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "9b4aa6e9f42b58c004ed73dc2877e73f4e754431b1a0e246d226df7a6502fa80"
+      }
+    ]
+  },
+  "timing": {
+    "started_at": "2026-11-10T17:32:28.202Z",
+    "completed_at": "2026-11-10T17:32:29.212Z",
+    "duration_ms": 1010,
+    "measurement": "hook_wall_clock"
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "model_calls": 0,
+    "measurement": "known-zero"
+  },
+  "telemetry": {
+    "schemaVersion": "mimosa-gate-telemetry/v1",
+    "profile": "gate",
+    "operation": "Stop",
+    "outcome": "partial/INCONCLUSIVE",
+    "latencyMs": 1010,
+    "peakMemoryBytes": 230424576,
+    "memoryMeasurement": "max-observed-process-rss",
+    "scannedFiles": 20,
+    "cache": {
+      "hits": 0,
+      "misses": 0,
+      "measurement": "not-applicable"
+    },
+    "denyCount": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "total": 0,
+      "modelCalls": 0,
+      "measurement": "known-zero"
+    }
+  },
+  "finding_count": 0,
+  "rewake_finding_count": 0,
+  "evidence_boundary": {
+    "scan": "candidate",
+    "static_fix_verification": "observed_static_only",
+    "runtime_verification": "not_performed"
+  },
+  "finding_events": [],
+  "findings": [],
+  "artifacts": {
+    "immutable_report": ".mimosa/reports/task-review-session_a7a2021aaa9063f54635cc0450378dca-20261110T173229212Z-90875-7ef0479cb83a.json",
+    "latest_report": ".mimosa/reports/task-review-session_a7a2021aaa9063f54635cc0450378dca.json",
+    "history_summary": ".mimosa/history/run-20261110T173229212Z-90875-7ef0479cb83a.json"
+  }
+}

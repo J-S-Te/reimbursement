@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "mimosa-finding-ledger-batch/v1",
+  "batchId": "stop-20261110T172105555Z-87411-ca0173524045",
+  "runId": "20261110T172105555Z-87411-ca0173524045",
+  "runStatus": "completed",
+  "coverage": {
+    "status": "complete",
+    "reasons": []
+  },
+  "source": {
+    "component": "zcode-hook",
+    "operationId": "Stop"
+  },
+  "revision": "5426ba149789f8220857b14035093de95d674cab",
+  "diffHash": "ec3d27af5c34d7c8b3e34b648f22404e3d2d1721b569338ee71639aa9a0d8674",
+  "rulesVersion": "unavailable",
+  "sessionHash": "9111868d9fd62ee9a1241950c2cf091962493d046994521f91ce8c0da7a61464",
+  "reportRef": ".mimosa/reports/task-review-session_a7a2021aaa9063f54635cc0450378dca-20261110T172105555Z-87411-ca0173524045.json",
+  "events": [],
+  "observedFindingIds": [],
+  "verifiedFiles": [
+    {
+      "file": "internal/transport/httpapi/phase1.go",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": "internal/transport/httpapi/phase1_test.go",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": "internal/jobs/archive.go",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": "internal/jobs/archive_invoice_evidence.go",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": "internal/jobs/archive_invoice_evidence_test.go",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": "internal/jobs/archive_request.go",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": "internal/infrastructure/mysql/phase1_mysql_test.go",
+      "direct": "complete",
+      "projectContext": "partial"
+    }
+  ],
+  "recordedAt": "2026-11-10T17:21:05.757Z"
+}

@@ -10,6 +10,7 @@ import (
 	"io/fs"
 	"sort"
 	"strings"
+	"time"
 )
 
 // OpenDatabase 打开独立MySQL连接并限制连接与等待时长。
@@ -27,6 +28,10 @@ func OpenDatabase(ctx context.Context, dsn string) (*sql.DB, error) {
 	}
 	db.SetMaxOpenConns(20)
 	db.SetMaxIdleConns(5)
+	// 连接最长复用 30 分钟并把空闲时间限制在 15 分钟，避免长期占用连接把
+	// MySQL 的 max_connections 与主机内存撑满（环境变量可覆盖默认值）。
+	db.SetConnMaxLifetime(30 * time.Minute)
+	db.SetConnMaxIdleTime(15 * time.Minute)
 	if err = db.PingContext(ctx); err != nil {
 		db.Close()
 		return nil, errors.New("database unavailable")
