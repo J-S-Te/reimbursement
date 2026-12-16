@@ -373,7 +373,7 @@ func (a *OIDCAuthenticator) Callback(w http.ResponseWriter, r *http.Request) {
 	if a.options.CentralClient != nil {
 		cookie, err := r.Cookie(a.options.SessionCookieName + "_oidc_state")
 		if err != nil || cookie.Value == "" || cookie.Value != r.URL.Query().Get("state") {
-			http.Error(w, "invalid browser state", 401)
+			http.Error(w, "invalid browser state", http.StatusUnauthorized)
 			return
 		}
 		w.Header().Set("Cache-Control", "no-store")
@@ -420,7 +420,7 @@ func (a *OIDCAuthenticator) Callback(w http.ResponseWriter, r *http.Request) {
 	if a.options.CentralClient != nil {
 		ticket, unwrapErr := a.codec.decrypt(tx.CentralTicketCipher)
 		if unwrapErr != nil || len(ticket) == 0 {
-			http.Error(w, "invalid central ticket", 401)
+			http.Error(w, "invalid central ticket", http.StatusUnauthorized)
 			return
 		}
 		binding, err = a.options.CentralClient.Complete(ctx, string(ticket), token.AccessToken, rawIDToken)
@@ -480,12 +480,12 @@ func (a *OIDCAuthenticator) Callback(w http.ResponseWriter, r *http.Request) {
 	stored := StoredOIDCSession{SessionIDHash: tokenDigest(rawSession), TenantID: principal.TenantID, IdentityID: principal.IdentityID, OIDCSubject: strings.TrimSpace(claims.Subject), OIDCSessionID: strings.TrimSpace(claims.SessionID), PersonID: principal.PersonID, PrincipalJSON: principalJSON, IDTokenCipher: idTokenCipher, OAuthTokenCipher: tokenCipher, AuthorizationRevision: principal.AuthorizationRevision, AuthorizationCheckedAt: now, TokenExpiresAt: tokenExpiry, SessionExpiresAt: expiresAt, CreatedAt: now, LastSeenAt: now, LastInteractiveAt: now}
 	if a.options.CentralClient != nil {
 		if stored.OIDCSessionID == "" {
-			http.Error(w, "missing upstream session", 401)
+			http.Error(w, "missing upstream session", http.StatusUnauthorized)
 			return
 		}
 		stored.CentralBindingCipher, err = a.codec.encrypt([]byte(binding.Token))
 		if err != nil {
-			http.Error(w, "session encryption failed", 503)
+			http.Error(w, "session encryption failed", http.StatusServiceUnavailable)
 			return
 		}
 		stored.CentralSessionID = binding.Context.SessionID
@@ -612,11 +612,11 @@ func (a *OIDCAuthenticator) refreshStoredSessionWithTokenPolicy(ctx context.Cont
 func (a *OIDCAuthenticator) resolveAuthorization(ctx context.Context, token *oauth2.Token, rawIDToken string, idToken *oidc.IDToken, claims oidcClaims, identity compactIdentity, retry401 bool) (AuthorizationContext, *oauth2.Token, string, *oidc.IDToken, compactIdentity, error) {
 	value, err := a.authorization.Resolve(ctx, token.AccessToken)
 	if errors.Is(err, ErrUnauthenticated) && retry401 {
-		refreshed, refreshedRaw, refreshedID, refreshedClaims, refreshedIdentity, refreshErr := a.refreshTokens(ctx, token, identity)
+		refreshed, refreshedRaw, refreshedID, _, refreshedIdentity, refreshErr := a.refreshTokens(ctx, token, identity)
 		if refreshErr != nil {
 			return AuthorizationContext{}, token, rawIDToken, idToken, identity, classifyRefreshError(refreshErr)
 		}
-		token, rawIDToken, idToken, claims, identity = &refreshed, string(refreshedRaw), refreshedID, refreshedClaims, refreshedIdentity
+		token, rawIDToken, idToken, identity = &refreshed, string(refreshedRaw), refreshedID, refreshedIdentity
 		value, err = a.authorization.Resolve(ctx, token.AccessToken)
 	}
 	if err != nil {

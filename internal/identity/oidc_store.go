@@ -128,7 +128,7 @@ func NewGORMOIDCStore(db *gorm.DB) *GORMOIDCStore { return &GORMOIDCStore{db: db
 // 参数：ctx为调用上下文与取消边界。
 // 返回值：无；参数、校验、存储或依赖失败时返回错误。
 func (s *GORMOIDCStore) SaveLoginTransaction(ctx context.Context, value LoginTransaction) error {
-	record := oidcLoginRecord{CentralTicketCipher: value.CentralTicketCipher, ForceLogin: value.ForceLogin, StateHash: value.StateHash, TenantID: value.TenantID, NonceCipher: value.NonceCipher, CodeVerifierCipher: value.CodeVerifierCipher, ReturnPath: value.ReturnPath, ExpiresAt: value.ExpiresAt, ConsumedAt: value.ConsumedAt, CreatedAt: value.CreatedAt}
+	record := oidcLoginRecord(value)
 	return s.db.WithContext(ctx).Create(&record).Error
 }
 
@@ -158,7 +158,7 @@ func (s *GORMOIDCStore) ConsumeLoginTransaction(ctx context.Context, hash []byte
 	if err != nil {
 		return LoginTransaction{}, err
 	}
-	return LoginTransaction{CentralTicketCipher: record.CentralTicketCipher, ForceLogin: record.ForceLogin, StateHash: record.StateHash, TenantID: record.TenantID, NonceCipher: record.NonceCipher, CodeVerifierCipher: record.CodeVerifierCipher, ReturnPath: record.ReturnPath, ExpiresAt: record.ExpiresAt, ConsumedAt: record.ConsumedAt, CreatedAt: record.CreatedAt}, nil
+	return LoginTransaction(record), nil
 }
 
 // CreateSession 处理报销身份会话及受控协议边界。

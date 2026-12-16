@@ -40,12 +40,12 @@ func metricsHandler(runtime *Runtime) http.HandlerFunc {
 		ctx, cancel := context.WithTimeout(r.Context(), 3*time.Second)
 		defer cancel()
 		if runtime.License.Check(ctx, core.ESSENTIAL_SERVICE) != nil {
-			http.Error(w, "metrics unavailable", 503)
+			http.Error(w, "metrics unavailable", http.StatusServiceUnavailable)
 			return
 		}
 		body, err := observability.Metrics(ctx, runtime.DB, time.Now().UTC())
 		if err != nil {
-			http.Error(w, "metrics unavailable", 503)
+			http.Error(w, "metrics unavailable", http.StatusServiceUnavailable)
 			return
 		}
 		w.Header().Set("Content-Type", "text/plain; version=0.0.4; charset=utf-8")

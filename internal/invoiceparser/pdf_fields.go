@@ -8,7 +8,6 @@ import (
 )
 
 var numberPattern = regexp.MustCompile(`[0-9]+`)
-var codePattern = regexp.MustCompile(`[0-9]+`)
 var datePattern = regexp.MustCompile(`[0-9]{4}(?:年[0-9]{1,2}月[0-9]{1,2}日|[-/][0-9]{1,2}[-/][0-9]{1,2})`)
 var taxIDPattern = regexp.MustCompile(`^[A-Z0-9]{15,20}$`)
 var moneyPattern = regexp.MustCompile(`[-−]?[￥¥]?[０-９0-9][０-９0-9,，.．eE+−-]*`)
