@@ -2,7 +2,7 @@ module github.com/j-s-te/reimbursement
 
 go 1.26.0
 
-toolchain go1.26.11
+toolchain go1.26.12
 
 require (
 	github.com/coreos/go-oidc/v3 v3.17.0
@@ -76,10 +76,10 @@ require (
 	github.com/zc310/canvas v0.0.0-20261030055158-bb04d3078fd6 // indirect
 	github.com/zc310/font v0.0.0-20261026065017-4183c2ebf1c8 // indirect
 	golang.org/x/arch v0.8.0 // indirect
-	golang.org/x/crypto v0.58.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/image v0.47.0 // indirect
-	golang.org/x/net v0.62.0 // indirect
-	golang.org/x/sys v0.49.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
 	google.golang.org/protobuf v1.34.1 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 	modernc.org/knuth v0.6.0 // indirect
@@ -89,12 +89,12 @@ require (
 
 require (
 	github.com/J-S-Te/license-core v0.0.0
-	github.com/go-jose/go-jose/v4 v4.1.4 // indirect
+	github.com/go-jose/go-jose/v4 v4.1.6 // indirect
 	github.com/jinzhu/inflection v1.0.0 // indirect
 	github.com/jinzhu/now v1.1.5 // indirect
 	github.com/ledongthuc/pdf v0.0.0-20261020125853-5e46805f718e
 	github.com/zc310/ofd v0.1.9-0.20261031131342-b4255b7d5424
-	golang.org/x/text v0.43.0
+	golang.org/x/text v0.44.0
 )
 
 replace github.com/J-S-Te/license-core => ./third_party/license-core
